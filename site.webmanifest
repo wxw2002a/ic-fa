@@ -1,0 +1,17 @@
+{
+  "name": "ic-fa PenPad",
+  "short_name": "ic-fa",
+  "description": "Local-first visuomotor activities with Apple Pencil and stylus measurement support.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#286ee8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

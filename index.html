@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <meta name="description" content="ic-fa PenPad — a local visuomotor workspace with mouse, trackpad, touch, Apple Pencil, stylus pressure, and structured measurement support.">
+  <meta name="application-name" content="ic-fa PenPad">
+  <meta name="apple-mobile-web-app-title" content="ic-fa">
+  <meta property="og:title" content="ic-fa PenPad">
+  <meta property="og:description" content="Visuomotor activities with Apple Pencil pressure and structured, local-first measurement.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wxw2002a.github.io/ic-fa/">
+  <link rel="canonical" href="https://wxw2002a.github.io/ic-fa/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <title>ic-fa PenPad — Clinical Measurement Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#activities" aria-label="ic-fa PenPad home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M8 19.4V12a8 8 0 0 1 16 0v8a5 5 0 0 1-5 5h-1.4"/><path d="M12 17.7V12a4 4 0 0 1 8 0v7.8a2.2 2.2 0 0 1-4.4 0v-6.6"/></svg>
+        </span>
+        <span class="brand-name">ic-fa <i>PenPad</i></span>
+      </a>
+      <div class="header-actions">
+        <span class="privacy-badge"><i></i> Local-only session</span>
+        <button class="button button-secondary" id="exportButton" type="button" hidden disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m0 0 4-4m-4 4L6 8M3 14v3h14v-3"/></svg>
+          Export session
+        </button>
+        <button class="view-toggle" id="viewToggle" type="button" aria-pressed="false" aria-controls="medicalView">
+          <svg class="view-toggle-medical" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5v4h-4v5h4v4h5v-4h4v-5h-4v-4h-5Z"/></svg>
+          <svg class="view-toggle-back" viewBox="0 0 20 20" aria-hidden="true"><path d="m11.5 5-5 5 5 5"/><path d="M7 10h8"/></svg>
+          <span id="viewToggleLabel">Medical view</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view view-activity" id="activityView" aria-labelledby="activityTitle" tabindex="-1">
+        <nav class="mode-tabs" id="activities" aria-label="Choose an activity">
+          <button class="mode-tab active" type="button" data-mode="dot" aria-pressed="true">
+            <span class="tab-number">01</span>
+            <span class="tab-copy"><strong>Dot-to-dot</strong><small>Sequence &amp; connect</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="mode-tab" type="button" data-mode="trace" aria-pressed="false">
+            <span class="tab-number">02</span>
+            <span class="tab-copy"><strong>Tracing</strong><small>Follow the boundary</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="mode-tab" type="button" data-mode="fill" aria-pressed="false">
+            <span class="tab-number">03</span>
+            <span class="tab-copy"><strong>Color filling</strong><small>Stay inside the lines</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="mode-tab" type="button" data-mode="free" aria-pressed="false">
+            <span class="tab-number">04</span>
+            <span class="tab-copy"><strong>Free drawing</strong><small>Create without a guide</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+        </nav>
+
+        <article class="activity-card">
+          <div class="activity-heading">
+            <div class="activity-title-row">
+              <span class="step-badge" id="stepBadge">01</span>
+              <div>
+                <p class="section-kicker" id="activityKicker">SEQUENCING ACTIVITY</p>
+                <h1 id="activityTitle">Dot-to-dot</h1>
+                <p id="activityDescription">Connect each numbered dot in order without skipping ahead.</p>
+              </div>
+            </div>
+            <div class="activity-options">
+              <label class="select-control" for="levelSelect">
+                <span>Difficulty</span>
+                <select id="levelSelect">
+                  <option value="1">Level 1</option>
+                  <option value="2">Level 2</option>
+                  <option value="3">Level 3</option>
+                </select>
+              </label>
+              <label class="select-control" for="shapeSelect" id="shapeControl">
+                <span>Shape</span>
+                <select id="shapeSelect">
+                  <option value="circle">Circle</option>
+                  <option value="square">Square</option>
+                  <option value="triangle">Triangle</option>
+                  <option value="star" selected>Star</option>
+                  <option value="flower">Flower</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="instruction-row">
+            <div class="instruction-bar">
+              <span class="instruction-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.9 10.6c.8.7 1.4 1.6 1.6 2.7h4.6c.2-1.1.8-2 1.6-2.7A6 6 0 0 0 12 3Z"/><path d="M9.8 19h4.4M10.5 22h3"/></svg>
+              </span>
+              <div>
+                <strong id="instructionText">Start at dot 1 and drag to dot 2.</strong>
+                <small id="instructionHint">Release over the next dot to complete each connection.</small>
+              </div>
+              <button class="listen-button" id="listenButton" type="button" aria-label="Read instruction aloud">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8v4h3l4 3V5L7 8H4Z"/><path d="M14 7.2a4 4 0 0 1 0 5.6M16 5a7 7 0 0 1 0 10"/></svg>
+                Listen
+              </button>
+            </div>
+            <div class="activity-progress">
+              <div><span>Task progress</span><small id="progressDetail">0 / 10 dots</small></div>
+              <strong id="progressValue">0%</strong>
+              <div class="progress-track" role="progressbar" aria-label="Activity progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <i id="progressBar"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="activityCanvas" aria-label="Interactive activity canvas">Your browser does not support canvas.</canvas>
+            <div class="canvas-empty" id="canvasEmpty" hidden>
+              <span>✦</span>
+              <strong>Draw anything you like</strong>
+              <small>Your movement metrics will appear in Medical view.</small>
+            </div>
+            <div class="canvas-toast" id="canvasToast" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="tool-dock" id="toolDock">
+            <div class="tool-group" id="colorTools">
+              <span class="tool-label">Color</span>
+              <div class="swatches" id="swatches" role="group" aria-label="Ink color"></div>
+            </div>
+            <div class="tool-divider" id="toolDivider"></div>
+            <div class="tool-group" id="brushTools">
+              <span class="tool-label">Brush</span>
+              <div class="brush-sizes" id="brushSizes" role="group" aria-label="Brush size"></div>
+            </div>
+            <div class="tool-actions">
+              <button class="icon-button" id="eraserButton" type="button" aria-pressed="false" title="Eraser">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 13 7.8-8a2 2 0 0 1 2.8 0l1.3 1.3a2 2 0 0 1 0 2.8L8.2 17H5.5L4 15.5A1.8 1.8 0 0 1 4 13Z"/><path d="m10 7 4 4M8 17h9"/></svg>
+                <span>Eraser</span>
+              </button>
+              <button class="icon-button" id="undoButton" type="button" disabled title="Undo">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4"/><path d="M4 10h7a5 5 0 0 1 5 5"/></svg>
+                <span>Undo</span>
+              </button>
+              <button class="icon-button" id="redoButton" type="button" disabled title="Redo">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13 6 4 4-4 4"/><path d="M16 10H9a5 5 0 0 0-5 5"/></svg>
+                <span>Redo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="activity-footer">
+            <div class="tip">
+              <span aria-hidden="true">⌁</span>
+              <p><b>Tip</b> <span id="tipText">Move steadily from one dot to the next.</span></p>
+            </div>
+            <div class="activity-footer-actions">
+              <span class="input-device" id="deviceType">Mouse / trackpad, touch, or Apple Pencil</span>
+              <button class="button button-reset" id="resetButton" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 6V2m0 0h-4m4 0-3 3a6 6 0 1 0 2 9"/></svg>
+                <span>Reset activity</span>
+              </button>
+              <button class="button button-primary" id="completeButton" type="button" disabled>Complete activity</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view view-medical" id="medicalView" aria-labelledby="medicalTitle" tabindex="-1" hidden>
+        <header class="medical-heading">
+          <div>
+            <p class="section-kicker">MEDICAL VIEW</p>
+            <h1 id="medicalTitle">Session evidence</h1>
+            <p>Task measures and clinical context are shown separately from the activity workspace.</p>
+          </div>
+          <div class="medical-current">
+            <span>Reviewing activity</span>
+            <strong id="medicalActivityName">Dot-to-dot</strong>
+          </div>
+        </header>
+
+        <div class="capture-stats" id="captureStats">
+          <div><span>Capture</span><strong class="layer-status capture" id="measurementStatus"><i></i> Ready</strong><small>current status</small></div>
+          <div><span>Elapsed</span><strong id="captureElapsed">00:00</strong><small>activity time</small></div>
+          <div><span>Raw samples</span><strong id="rawSampleCount">0</strong><small>pen motion</small></div>
+          <div><span>Input</span><strong id="sensorAvailability">Awaiting</strong><small>active device</small></div>
+        </div>
+
+        <div class="medical-grid">
+          <article class="review-card task-measures" aria-labelledby="taskMeasuresTitle">
+            <header class="review-card-heading">
+              <div>
+                <p class="section-kicker">TASK MEASURES</p>
+                <h2 id="taskMeasuresTitle">Derived in real time</h2>
+              </div>
+              <span class="live-badge" id="captureStatus" aria-live="polite"><i></i> READY</span>
+            </header>
+            <div class="preview-card">
+              <div class="card-label"><span>Activity snapshot</span><small id="previewLabel">Target path</small></div>
+              <canvas id="previewCanvas" aria-label="Activity preview"></canvas>
+            </div>
+            <section class="metric-list" id="metricList"></section>
+          </article>
+
+          <article class="review-card clinical-context" aria-labelledby="interpretationTitle">
+            <header class="review-card-heading">
+              <div>
+                <p class="section-kicker">CLINICAL CONTEXT</p>
+                <h2 id="interpretationTitle">Evidence for review</h2>
+              </div>
+              <span class="layer-status review" id="interpretationStatus"><i></i> Collecting</span>
+            </header>
+            <div class="interpretation-intro">
+              <span>Task-level observation</span>
+              <p id="interpretationObservation">Complete the activity to prepare an observation for review.</p>
+            </div>
+            <div class="interpretation-cards" id="interpretationCards"></div>
+            <div class="clinical-safety-note" id="clinicalSafetyNote">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 5v4.6c0 4.1-2.8 6.7-7 7.9-4.2-1.2-7-3.8-7-7.9V5l7-2.5Z"/><path d="M10 7v4M10 14h.01"/></svg>
+              <p><b>Clinician-led interpretation only.</b> These task-level observations do not diagnose a condition.</p>
+            </div>
+          </article>
+        </div>
+
+        <details class="review-disclosure measurement-disclosure">
+          <summary>
+            <span><b>Measurement &amp; raw data</b><small>Direct capture, computed values, and data quality</small></span>
+            <em>5 direct · 7 computed</em>
+          </summary>
+          <div class="disclosure-body">
+            <div class="record-summary">
+              <div><span>Task records</span><strong id="taskRecordCount">0</strong></div>
+              <div><span>Discrete events</span><strong id="eventRecordCount">0</strong></div>
+            </div>
+            <div class="measurement-groups">
+              <section>
+                <div class="group-heading"><span>Direct capture</span><small>From input device</small></div>
+                <div class="measurement-list" id="directMeasurements"></div>
+              </section>
+              <section>
+                <div class="group-heading"><span>Computed capture</span><small>From raw samples</small></div>
+                <div class="measurement-list" id="computedMeasurements"></div>
+              </section>
+            </div>
+            <div class="capture-quality" id="captureQuality">
+              <span><i></i><b>Capture quality</b></span>
+              <p id="captureQualityText">Begin an activity to inspect sensor availability and sample quality.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="review-disclosure evidence-disclosure">
+          <summary>
+            <span><b>Evidence trace</b><small>How the current observation is connected to raw capture</small></span>
+            <em>Objective → raw record</em>
+          </summary>
+          <div class="disclosure-body">
+            <div class="evidence-focus">
+              <div>
+                <p class="section-kicker">CURRENT ACTIVITY FOCUS</p>
+                <h2 id="measuresTitle">Sequencing &amp; sustained attention</h2>
+              </div>
+              <div class="measure-chips" id="measureChips"></div>
+            </div>
+            <div class="clinical-pipeline" id="clinicalPipeline" aria-label="Clinical data pipeline">
+              <article class="pipeline-step" data-layer="objective">
+                <span class="pipeline-number">01</span>
+                <div><small>Clinical objective</small><strong id="pipelineObjective">Sustained Attention</strong></div>
+              </article>
+              <span class="pipeline-link" aria-hidden="true">→</span>
+              <article class="pipeline-step" data-layer="construct">
+                <span class="pipeline-number">02</span>
+                <div><small>Clinical construct</small><strong id="pipelineConstruct">Attention Control</strong></div>
+              </article>
+              <span class="pipeline-link" aria-hidden="true">→</span>
+              <article class="pipeline-step" data-layer="metric">
+                <span class="pipeline-number">03</span>
+                <div><small>Derived metric</small><strong id="pipelineMetric">Pause Frequency</strong></div>
+              </article>
+              <span class="pipeline-link" aria-hidden="true">→</span>
+              <article class="pipeline-step" data-layer="measurement">
+                <span class="pipeline-number">04</span>
+                <div><small>Measurement</small><strong id="pipelineMeasurement">Pause Duration</strong></div>
+              </article>
+              <span class="pipeline-link" aria-hidden="true">→</span>
+              <article class="pipeline-step" data-layer="raw">
+                <span class="pipeline-number">05</span>
+                <div><small>Raw record</small><strong id="pipelineRaw">Timestamp + Pen State</strong></div>
+              </article>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span>ic-fa PenPad <i>Research workspace</i></span>
+      <p>Research prototype • Not a diagnostic or medical device • No normative comparison is applied.</p>
+      <span>Clinical data schema v4</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
